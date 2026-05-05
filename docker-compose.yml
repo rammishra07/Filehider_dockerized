@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: filehider-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Nimi@114
+      MYSQL_DATABASE: fileHider
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  filehider-app:
+    build: .
+    container_name: filehider-app
+    depends_on:
+      - mysql
+    stdin_open: true
+    tty: true
+
+volumes:
+  mysql_data:

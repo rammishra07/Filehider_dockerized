@@ -35,14 +35,14 @@ public class UserView {
                         e.printStackTrace();
                     }
                 }
-                case 2 -> {
+            case 2 -> { 
                     System.out.println("Enter the File Path! ");
                     String path = sc.nextLine();
                     File f = new File(path);
                     Data file = new Data(0,f.getName(),path,this.email);
                     try {
                         DataDAO.hideFile(file);
-                    } catch (SQLException e) {
+                    } catch (SQLException e) { 
                         throw new RuntimeException(e);
                     } catch (IOException e) {
                         e.printStackTrace();
